@@ -23,7 +23,7 @@ uv run client.py
 
 ## Run the local notes server
 
-Configure a stdio MCP client to launch the following command from the repository root.
+Configure a stdio MCP client to launch `uv` with the arguments `run` and `local.py`, and set its working directory to the repository root. The equivalent shell command is shown below.
 
 ```sh
 uv run local.py
@@ -33,10 +33,12 @@ uv run local.py
 
 | Tool | Arguments | Behavior |
 | --- | --- | --- |
-| `read_notes_from_file` | None | Returns the contents of [`notes.txt`](notes.txt) or a message if the file is missing or empty. |
-| `add_note_to_file` | `content` (string) | Appends the supplied text and a newline, creating the file if needed. |
+| `read_notes_from_file` | None | Returns the contents of [`notes.txt`](notes.txt), `No notes file found.` if it is missing, or `No notes found.` if it is empty. |
+| `add_note_to_file` | `content` (string) | Appends the text followed by a newline. Creates the file if needed and returns a confirmation with its absolute path. |
 
-Both tools look for `notes.txt` next to `local.py`. Calling the append tool in this checkout modifies the tracked sample file.
+Both tools use UTF-8 and look for `notes.txt` next to `local.py`. Calling the append tool in this checkout modifies the tracked sample file.
+
+To try the tools, call `add_note_to_file` with `{"content": "Buy coffee"}`, then call `read_notes_from_file` with `{}`. The returned text includes the new note alongside any existing notes.
 
 ## How the Airbnb example works
 
