@@ -1,6 +1,6 @@
 # MCP Hands-On
 
-Two Python examples use the Model Context Protocol (MCP) over standard input and output (stdio). Both clients launch a server subprocess, initialize a session, list the available tools, and call one tool. The first uses a local Python server. The second launches a third-party Node.js server that retrieves Airbnb search results.
+These Python examples use the Model Context Protocol (MCP) over standard input and output (stdio). The weather and Airbnb clients launch a server subprocess, initialize a session, list the available tools, and call a tool. The local notes server exposes tools to read and append notes in a text file.
 
 ## Repository activity
 
@@ -8,6 +8,8 @@ Two Python examples use the Model Context Protocol (MCP) over standard input and
 | --- | --- | --- |
 | 2026-12-14 | [`781d35f`](https://github.com/ranjankol/mcp-handson/commit/781d35fbb099a30b3a1f8e704be24032e7faf598) | Added the FastMCP weather server, a Python stdio client, and the initial project configuration. |
 | 2026-12-15 | [`9046b79`](https://github.com/ranjankol/mcp-handson/commit/9046b79a6b1f39de31b75fe34f6992dab4b1b882) | Added the OpenBnB Airbnb client and declared Beautiful Soup. |
+| 2026-12-21 | [`0f96cea`](https://github.com/ranjankol/mcp-handson/commit/0f96cead6e7dc23bd2ed0fec7ce29db7cf63830c) | Documented the MCP examples and Airbnb integration findings. |
+| 2026-12-23 | [`768b81e`](https://github.com/ranjankol/mcp-handson/commit/768b81e94bfe914c61a09aab69b6d25350e19ac5) | Added the local notes MCP server and a sample notes file. |
 
 ## Run the local weather example
 
@@ -18,6 +20,23 @@ uv run client.py
 ```
 
 [`client.py`](client.py) starts [`weather.py`](weather.py) and calls `get_weather` with `New York`. The server returns the fixed demo string `The Weather is Hot and Dry` for every location.
+
+## Run the local notes server
+
+Configure a stdio MCP client to launch the following command from the repository root.
+
+```sh
+uv run local.py
+```
+
+[`local.py`](local.py) registers two tools under the server name `LocalNotes`.
+
+| Tool | Arguments | Behavior |
+| --- | --- | --- |
+| `read_notes_from_file` | None | Returns the contents of [`notes.txt`](notes.txt) or a message if the file is missing or empty. |
+| `add_note_to_file` | `content` (string) | Appends the supplied text and a newline, creating the file if needed. |
+
+Both tools look for `notes.txt` next to `local.py`. Calling the append tool in this checkout modifies the tracked sample file.
 
 ## How the Airbnb example works
 
